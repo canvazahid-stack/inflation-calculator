@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Inflation Reality Check - By Md. Zahid Hasan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --bg-body: #020617; /* Very Dark Slate */
+            --bg-card: #0f172a;
+            --primary: #f59e0b; /* Amber/Gold */
+            --primary-glow: rgba(245, 158, 11, 0.4);
+            --accent-red: #ef4444;
+            --accent-green: #10b981;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --border: #1e293b;
+            --radius: 20px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            background-image: radial-gradient(circle at top right, #1e1b4b, #020617);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container { width: 100%; max-width: 600px; }
+
+        .header-text { text-align: center; margin-bottom: 30px; }
+        .header-text h1 { font-size: clamp(2rem, 6vw, 2.6rem); font-weight: 800; background: linear-gradient(to right, #fcd34d, #f59e0b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+        .header-text p { color: var(--text-sub); font-size: 1.05rem; }
+
+        .input-card {
+            background-color: var(--bg-card); padding: 25px; border-radius: var(--radius);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.6); border: 1px solid var(--border);
+            margin-bottom: 30px; position: relative; overflow: hidden;
+        }
+
+        .input-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(to right, #f59e0b, #ef4444); }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: flex; justify-content: space-between; color: var(--text-sub); margin-bottom: 10px; font-size: 1rem; font-weight: 600; }
+        .input-group label span.val-display { color: var(--primary); font-weight: 700; font-size: 1.1rem; }
+        
+        input[type="number"], select {
+            width: 100%; padding: 16px; font-family: 'Poppins', sans-serif; font-size: 1.2rem; font-weight: 600;
+            background-color: #020617; border: 2px solid var(--border); border-radius: 12px; color: white; outline: none; transition: 0.3s;
+        }
+        input[type="number"]:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-glow); }
+
+        /* Range Slider */
+        input[type="range"] { -webkit-appearance: none; width: 100%; background: transparent; margin: 10px 0; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; height: 22px; width: 22px; border-radius: 50%; background: var(--primary); cursor: pointer; margin-top: -8px; box-shadow: 0 0 10px var(--primary-glow); }
+        input[type="range"]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: var(--border); border-radius: 5px; }
+
+        .btn-main {
+            width: 100%; padding: 18px; font-family: 'Hind Siliguri', sans-serif; font-size: 1.2rem; font-weight: 700;
+            color: #000; background: linear-gradient(135deg, #fcd34d, #f59e0b); border: none; border-radius: 12px; cursor: pointer; transition: 0.3s; margin-top: 10px;
+        }
+        .btn-main:hover { transform: translateY(-2px); box-shadow: 0 15px 30px rgba(245, 158, 11, 0.3); }
+
+        /* Result Area */
+        #capture-area {
+            background-color: var(--bg-card); padding: 30px 20px; border-radius: var(--radius); border: 1px solid var(--border); display: none; position: relative;
+        }
+
+        .result-title { font-size: 1.3rem; font-weight: 700; color: white; margin-bottom: 25px; border-bottom: 1px dashed var(--border); padding-bottom: 12px; display: flex; justify-content: space-between; align-items: center;}
+
+        /* Main Big Stat */
+        .big-stat-box {
+            background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 25px; border-radius: 16px; text-align: center; margin-bottom: 25px;
+        }
+        .big-lbl { font-size: 1rem; color: #fca5a5; font-weight: 600; margin-bottom: 10px; display: block; }
+        .big-num { font-family: 'Poppins', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--accent-red); line-height: 1; }
+        .sub-lbl { font-size: 0.85rem; color: var(--text-sub); margin-top: 8px; display: block; font-style: italic; }
+
+        /* Secondary Stats */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .stat-item { background: #020617; border: 1px solid var(--border); padding: 18px; border-radius: 12px; text-align: center; }
+        .stat-item.green { border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.05); }
+        .stat-val { font-family: 'Poppins', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text-main); display: block; margin-bottom: 5px;}
+        .stat-item.green .stat-val { color: var(--accent-green); }
+        .stat-desc { font-size: 0.85rem; color: var(--text-sub); line-height: 1.4; font-weight: 500; }
+
+        /* Reality Check Box */
+        .fact-box { background: #020617; border-left: 5px solid var(--primary); padding: 18px; border-radius: 0 12px 12px 0; margin-bottom: 15px; font-size: 1rem; line-height: 1.6; color: #e2e8f0; }
+        .fact-box span.hl { color: var(--primary); font-weight: 800; }
+
+        .btn-download {
+            width: 100%; padding: 16px; font-family: 'Poppins', sans-serif; font-size: 1.1rem; font-weight: 700;
+            color: #020617; background: #38bdf8; border: none; border-radius: 12px; cursor: pointer; transition: 0.3s; margin-top: 20px; display: none; justify-content: center; align-items: center; gap: 10px;
+        }
+        .btn-download:hover { background: #0284c7; color: white;}
+
+        /* Watermark */
+        #watermark { display: none; text-align: center; margin-top: 25px; padding-top: 20px; border-top: 1px dashed var(--border); }
+        .wm-text { font-size: 1.1rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+        .wm-info { font-size: 0.8rem; color: var(--text-sub); font-family: 'Poppins', sans-serif; }
+        
+        .footer-credit { text-align: center; margin-top: 30px; font-size: 0.9rem; color: #64748b; }
+        .footer-credit span { color: var(--primary); font-weight: 700; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-text">
+            <h1>টাকার আসল মান 📉</h1>
+            <p>আপনার জমানো টাকা বা বেতন কি আসলেই বাড়ছে?</p>
+        </div>
+
+        <div class="input-card">
+            <div class="input-group">
+                <label>আপনার টাকার পরিমাণ (৳)</label>
+                <input type="number" id="amount" value="100000" placeholder="উদা: 50000">
+            </div>
+
+            <div class="input-group">
+                <label>কোন সাল থেকে হিসাব করবেন?</label>
+                <select id="start-year">
+                    <option value="2016">১০ বছর আগে (২০১৬)</option>
+                    <option value="2018">৮ বছর আগে (২০১৮)</option>
+                    <option value="2020">৬ বছর আগে (২০২০)</option>
+                    <option value="2021" selected>৫ বছর আগে (২০২১)</option>
+                    <option value="2023">৩ বছর আগে (২০২৩)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>গড় মূল্যস্ফীতি (Inflation) হার: <span class="val-display"><span id="inf-rate-val">8</span>%</span></label>
+                <input type="range" id="inf-rate" min="4" max="15" value="8" step="0.5" oninput="document.getElementById('inf-rate-val').innerText = this.value">
+                <small style="color: var(--text-sub); font-size: 0.8rem; display: block; margin-top: 5px;">* বাংলাদেশে বর্তমানে গড় মূল্যস্ফীতি ৮% থেকে ১০% এর কাছাকাছি।</small>
+            </div>
+
+            <button class="btn-main" onclick="calculateInflation()">আসল বাস্তবতা দেখুন ⚡</button>
+        </div>
+
+        <div id="capture-area">
+            <div class="result-title">
+                <span>রিয়েলিটি চেক রিপোর্ট</span>
+                <span style="font-size: 0.75rem; background: rgba(245, 158, 11, 0.15); color: var(--primary); padding: 5px 12px; border-radius: 30px; border: 1px solid var(--primary);">FINANCIAL TRUTH</span>
+            </div>
+
+            <div class="big-stat-box">
+                <span class="big-lbl" id="year-label">২০২১ সালের ১ লাখ টাকার বর্তমান বাজারমূল্য মাত্র:</span>
+                <span class="big-num" id="res-power">0 ৳</span>
+                <span class="sub-lbl">অর্থাৎ, নীরবে আপনার পকেট থেকে এই টাকাটি হাওয়া হয়ে গেছে!</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-val" id="res-loss" style="color: var(--accent-red);">0 ৳</span>
+                    <span class="stat-desc">মূল্যস্ফীতির কারণে অদৃশ্য আর্থিক ক্ষতি (Loss)</span>
+                </div>
+                <div class="stat-item green">
+                    <span class="stat-val" id="res-required">0 ৳</span>
+                    <span class="stat-desc">আগের লাইফস্টাইল ধরে রাখতে আজ আপনার এই টাকা প্রয়োজন</span>
+                </div>
+            </div>
+
+            <div class="fact-box">
+                💸 <span class="hl">বেতনের বিভ্রম (Salary Illusion):</span> গত কয়েক বছরে আপনার বেতন যদি <span id="res-req-pct" class="hl">0%</span> না বেড়ে থাকে, তবে বাস্তবে আপনার বেতন বাড়েনি, বরং আপনার ক্রয়ক্ষমতা কমে গেছে!
+            </div>
+            
+            <div class="fact-box" style="border-left-color: var(--accent-green);">
+                💡 <span class="hl" style="color: var(--accent-green);">ফাইন্যান্সিয়াল টিপস:</span> টাকা শুধু ব্যাংক অ্যাকাউন্টে ফেলে রাখলে তা প্রতিদিন নিজের মান হারাচ্ছে। এমন জায়গায় ইনভেস্ট করুন যার রিটার্ন ইনফ্লেশন রেট (<span id="user-inf">8</span>%) এর চেয়ে বেশি। 
+            </div>
+
+            <div id="watermark">
+                <div class="wm-text">Created by Md. Zahid Hasan</div>
+                <div class="wm-info" id="wm-date-time"></div>
+            </div>
+        </div>
+
+        <button class="btn-download" id="downloadBtn" onclick="downloadCard()">
+            📸 ফাইন্যান্সিয়াল রিপোর্ট ডাউনলোড করুন
+        </button>
+
+        <div class="footer-credit">
+            Created by <span>Md. Zahid Hasan</span>
+        </div>
+    </div>
+
+    <script>
+        const fmt = (num) => Number(Math.round(num)).toLocaleString('en-BD');
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const currentVal = Math.floor(progress * (end - start) + start);
+                obj.innerHTML = fmt(currentVal) + ' ৳';
+                if (progress < 1) window.requestAnimationFrame(step);
+                else obj.innerHTML = fmt(end) + ' ৳';
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        function calculateInflation() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const startYear = parseInt(document.getElementById('start-year').value);
+            const infRate = parseFloat(document.getElementById('inf-rate').value);
+            const currentYear = new Date().getFullYear();
+
+            if (!amount || amount <= 0) return alert("দয়া করে সঠিক টাকার পরিমাণ লিখুন!");
+
+            document.getElementById('capture-area').style.display = 'block';
+            document.getElementById('downloadBtn').style.display = 'flex';
+            window.scrollTo({ top: document.getElementById('capture-area').offsetTop - 20, behavior: 'smooth' });
+
+            const yearsPassed = currentYear - startYear;
+            
+            // 1. Purchasing Power (How much it's worth now)
+            // Formula: Amount / ((1 + Rate/100) ^ Years)
+            const currentPower = amount / Math.pow((1 + infRate / 100), yearsPassed);
+            const totalLoss = amount - currentPower;
+
+            // 2. Required Amount (How much you need today to match that past value)
+            // Formula: Amount * ((1 + Rate/100) ^ Years)
+            const requiredAmount = amount * Math.pow((1 + infRate / 100), yearsPassed);
+            
+            // Required increase percentage
+            const requiredPct = (((requiredAmount - amount) / amount) * 100).toFixed(0);
+
+            // Update UI
+            document.getElementById('year-label').innerText = `${fmt(startYear)} সালের ${fmt(amount)} টাকার বর্তমান ক্রয়ক্ষমতা (মান) মাত্র:`;
+            
+            animateValue(document.getElementById('res-power'), 0, currentPower, 1500);
+            animateValue(document.getElementById('res-loss'), 0, totalLoss, 1500);
+            animateValue(document.getElementById('res-required'), 0, requiredAmount, 1500);
+
+            document.getElementById('res-req-pct').innerText = `${requiredPct}%`;
+            document.getElementById('user-inf').innerText = infRate;
+        }
+
+        function downloadCard() {
+            const card = document.getElementById('capture-area');
+            const watermark = document.getElementById('watermark');
+            const wmInfo = document.getElementById('wm-date-time');
+            
+            const now = new Date();
+            wmInfo.innerText = `Generated on: ${now.toLocaleDateString('en-GB')} at ${now.toLocaleTimeString('en-US', {hour:'2-digit', minute:'2-digit', hour12:true})}`;
+            
+            watermark.style.display = 'block';
+            html2canvas(card, { scale: 2, backgroundColor: "#0f172a" }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Inflation_Reality_ZahidHasan.png`;
+                link.href = canvas.toDataURL();
+                link.click();
+                watermark.style.display = 'none';
+            });
+        }
+    </script>
+</body>
+</html>
